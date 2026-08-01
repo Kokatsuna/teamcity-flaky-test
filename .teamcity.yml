@@ -2,3 +2,6 @@ jobs:
   Job1:
     name: Job 1
     steps: []
+    allow-reuse: false
+  Job2:
+    name: Job 2
