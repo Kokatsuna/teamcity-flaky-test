@@ -1,7 +1,28 @@
+# NOTE: This .teamcity.yml is intentionally INVALID.
+# It is used to test how the "Store YAML in branches" feature reports
+# validation errors. TeamCity is expected to reject this configuration.
+
+settings:                      # ERROR: unknown top-level key (not allowed by schema)
+  cleanup: aggressive
+
 jobs:
-  Job1:
-    name: Job 1
-    steps: []
-    allow-reuse: false
-  Job2:
-    name: Job 2
+  Lint:
+    name: Lint
+    runs-on: Linux-Medium
+    steps:
+      - type: bash             # ERROR: unsupported step type (allowed: script, maven, gradle, node-js)
+        name: Run linter
+        script-content: eslint .
+      - name: Missing type     # ERROR: step has no 'type' field
+        script-content: echo "no type here"
+
+  Deploy:
+    name: Deploy
+    runs-on: Linux-Medium
+    dependencies:
+      - Package                # ERROR: depends on a job that does not exist
+    steps:
+      - type: script
+        name: Deploy
+        script-content: |-
+          echo "Deploying %missing.parameter%"
