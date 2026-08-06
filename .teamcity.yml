@@ -2,6 +2,8 @@ jobs:
   Job1:
     name: Job 1
     steps: []
+    parameters: 
+      failOnArtifactSizeChange.threshold: 5
   Job2:
     name: Job 2
     dependencies:
