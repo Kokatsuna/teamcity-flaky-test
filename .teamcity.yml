@@ -1,0 +1,14 @@
+jobs:
+  Job1:
+    name: Job 1
+    steps:
+      - type: script
+        script-content: echo "Hello, world!"
+  Job2:
+    name: Job 2
+    repositories:
+      - Test_JetBrainsIntellijDepsJdi:
+          enabled: true
+          path: intellij-deps-jdi
+      - main:
+          enabled: false
